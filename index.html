@@ -1,0 +1,403 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Quiz - Construção de Gráficos de Funções</title>
+
+<style>
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f4f8fc;
+    text-align:center;
+    padding:20px;
+}
+
+h1{
+    color:#1565c0;
+}
+
+#nivel{
+    font-size:24px;
+    font-weight:bold;
+    color:#0d47a1;
+    margin-bottom:10px;
+}
+
+#contador{
+    font-size:18px;
+    margin-bottom:15px;
+}
+
+#pergunta{
+    font-size:28px;
+    font-weight:bold;
+    margin:25px;
+}
+
+.opcao{
+    display:block;
+    width:90%;
+    max-width:650px;
+    margin:10px auto;
+    padding:15px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    background:#1976d2;
+    color:white;
+    cursor:pointer;
+}
+
+.opcao:hover{
+    transform:scale(1.02);
+}
+
+#mensagem{
+    font-size:24px;
+    font-weight:bold;
+    margin-top:20px;
+}
+
+#pontuacao{
+    font-size:20px;
+    margin-top:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🎯 Quiz: Construção de Gráficos de Funções</h1>
+
+<div id="nivel"></div>
+<div id="contador"></div>
+<div id="pontuacao"></div>
+
+<div id="pergunta"></div>
+
+<div id="alternativas"></div>
+
+<div id="mensagem"></div>
+
+<script>
+
+const perguntas = [
+
+/* NÍVEL 1 */
+
+{
+nivel:"Nível 1 - Conceitos Básicos",
+pergunta:"Em qual sistema os gráficos das funções são construídos?",
+opcoes:["Sistema Decimal","Sistema Cartesiano","Sistema Métrico"],
+correta:1
+},
+
+{
+nivel:"Nível 1 - Conceitos Básicos",
+pergunta:"Em qual eixo são representados os valores de x?",
+opcoes:["Eixo das abscissas","Eixo das ordenadas","Eixo vertical"],
+correta:0
+},
+
+{
+nivel:"Nível 1 - Conceitos Básicos",
+pergunta:"Em qual eixo são representados os valores de y?",
+opcoes:["Eixo horizontal","Eixo diagonal","Eixo das ordenadas"],
+correta:2
+},
+
+/* NÍVEL 2 */
+
+{
+nivel:"Nível 2 - Domínio e Imagem",
+pergunta:"O que é o domínio de uma função?",
+opcoes:[
+"Conjunto dos valores de x",
+"Conjunto dos valores de y",
+"Conjunto dos gráficos"
+],
+correta:0
+},
+
+{
+nivel:"Nível 2 - Domínio e Imagem",
+pergunta:"Qual é a imagem de x=2 na função y=x+1?",
+opcoes:["3","2","1"],
+correta:0
+},
+
+{
+nivel:"Nível 2 - Domínio e Imagem",
+pergunta:"Qual é a imagem de x=3 na função y=x+1?",
+opcoes:["5","4","3"],
+correta:1
+},
+
+/* NÍVEL 3 */
+
+{
+nivel:"Nível 3 - Tabela de Valores",
+pergunta:"Qual é o primeiro passo para construir o gráfico de uma função?",
+opcoes:[
+"Construir uma tabela de valores",
+"Desenhar os eixos",
+"Marcar pontos aleatórios"
+],
+correta:0
+},
+
+{
+nivel:"Nível 3 - Tabela de Valores",
+pergunta:"O ponto correspondente a x=1 na função y=x+1 é:",
+opcoes:[
+"(1,2)",
+"(2,1)",
+"(1,1)"
+],
+correta:0
+},
+
+{
+nivel:"Nível 3 - Tabela de Valores",
+pergunta:"O ponto correspondente a x=3 na função y=x+1 é:",
+opcoes:[
+"(4,3)",
+"(3,4)",
+"(3,3)"
+],
+correta:1
+},
+
+/* NÍVEL 4 */
+
+{
+nivel:"Nível 4 - Localização de Pontos",
+pergunta:"Qual ponto representa a imagem de x=0 na função y=x+1?",
+opcoes:[
+"(0,1)",
+"(1,0)",
+"(0,0)"
+],
+correta:0
+},
+
+{
+nivel:"Nível 4 - Localização de Pontos",
+pergunta:"Ao marcar os pontos obtidos na tabela, construímos:",
+opcoes:[
+"O domínio",
+"O gráfico da função",
+"A imagem apenas"
+],
+correta:1
+},
+
+{
+nivel:"Nível 4 - Localização de Pontos",
+pergunta:"Um ponto do gráfico é representado por:",
+opcoes:[
+"(x,y)",
+"(x+x)",
+"(y+y)"
+],
+correta:0
+},
+
+/* NÍVEL 5 */
+
+{
+nivel:"Nível 5 - Função y = 2x + 3",
+pergunta:"Quanto vale y quando x = -1?",
+opcoes:[
+"1",
+"3",
+"5"
+],
+correta:0
+},
+
+{
+nivel:"Nível 5 - Função y = 2x + 3",
+pergunta:"Quanto vale y quando x = 0?",
+opcoes:[
+"0",
+"2",
+"3"
+],
+correta:2
+},
+
+{
+nivel:"Nível 5 - Função y = 2x + 3",
+pergunta:"Quanto vale y quando x = 2?",
+opcoes:[
+"5",
+"7",
+"9"
+],
+correta:1
+},
+
+{
+nivel:"Nível 5 - Função y = 2x + 3",
+pergunta:"O par ordenado correspondente a x = 3 é:",
+opcoes:[
+"(3,9)",
+"(9,3)",
+"(3,6)"
+],
+correta:0
+},
+
+/* NÍVEL 6 */
+
+{
+nivel:"Nível 6 - Análise dos Gráficos",
+pergunta:"Qual função cresce mais rapidamente?",
+opcoes:[
+"y=x+1",
+"y=2x+3",
+"As duas crescem igualmente"
+],
+correta:1
+},
+
+{
+nivel:"Nível 6 - Análise dos Gráficos",
+pergunta:"Se o domínio possuir mais valores, o gráfico terá:",
+opcoes:[
+"Mais pontos",
+"Menos pontos",
+"O mesmo número de pontos"
+],
+correta:0
+},
+
+{
+nivel:"Nível 6 - Análise dos Gráficos",
+pergunta:"A quantidade de pontos do gráfico depende:",
+opcoes:[
+"Da cor do gráfico",
+"Do domínio considerado",
+"Do tamanho da folha"
+],
+correta:1
+},
+
+{
+nivel:"Nível 6 - Desafio Final",
+pergunta:"Qual é o procedimento correto para construir um gráfico?",
+opcoes:[
+"Domínio → Imagem → Tabela → Pontos → Gráfico",
+"Imagem → Domínio → Gráfico",
+"Pontos → Tabela → Domínio"
+],
+correta:0
+}
+
+];
+
+let atual = 0;
+let pontos = 0;
+
+const somAcerto = new Audio(
+'https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg'
+);
+
+const somErro = new Audio(
+'https://actions.google.com/sounds/v1/cartoon/cartoon_boing.ogg'
+);
+
+function carregarPergunta(){
+
+document.getElementById("nivel").innerHTML =
+perguntas[atual].nivel;
+
+document.getElementById("contador").innerHTML =
+"Questão " + (atual+1) + " de " + perguntas.length;
+
+document.getElementById("pontuacao").innerHTML =
+"⭐ Pontuação: " + pontos;
+
+document.getElementById("pergunta").innerHTML =
+perguntas[atual].pergunta;
+
+const area =
+document.getElementById("alternativas");
+
+area.innerHTML = "";
+
+perguntas[atual].opcoes.forEach((opcao,indice)=>{
+
+const btn = document.createElement("button");
+
+btn.className="opcao";
+
+btn.innerHTML =
+String.fromCharCode(65+indice) + ") " + opcao;
+
+btn.onclick = ()=> responder(indice);
+
+area.appendChild(btn);
+
+});
+
+}
+
+function responder(indice){
+
+if(indice === perguntas[atual].correta){
+
+somAcerto.play();
+
+pontos++;
+
+document.getElementById("mensagem").innerHTML =
+"✅ Correto!";
+
+setTimeout(()=>{
+
+atual++;
+
+if(atual >= perguntas.length){
+
+alert(
+"🏆 Parabéns!\n\nPontuação Final: "
++ pontos +
+" de "
++ perguntas.length
+);
+
+atual = 0;
+pontos = 0;
+}
+
+document.getElementById("mensagem").innerHTML="";
+
+carregarPergunta();
+
+},1000);
+
+}else{
+
+somErro.play();
+
+document.getElementById("mensagem").innerHTML =
+"❌ Resposta incorreta. Tente novamente.";
+
+}
+
+}
+
+carregarPergunta();
+
+</script>
+
+</body>
+</html>
+```
